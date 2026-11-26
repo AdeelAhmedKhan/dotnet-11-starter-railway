@@ -68,4 +68,6 @@ curl http://localhost:8080/openapi/v1.json
 
 Local parity test passed 2026-11-26: `dotnet build` clean, app run with `PORT=8080`, all five endpoints probed with real responses, restart test passed (stop, start again, endpoints still answer).
 
-**Pending live Railway test.** The Dockerfile has not been built (no Docker on the build VM); the fresh Railway deploy is the first real container build. The README will be updated when that passes.
+**Live Railway test PASSED 2026-11-26** (fresh zero-input deploy from the unpublished template, project test-dotnet-11, public URL https://app-production-29960d7c.up.railway.app): deploy asked for no input; build clean, no errors or warnings; all five endpoints returned the exact expected bodies — `/` 200 `{"name":"dotnet-11-starter","version":"11.0.0","status":"ok"}`, `/health` 200 `{"status":"ok"}`, `/union/5` 200 found, `/union/0` 404 not-found, `/openapi/v1.json` valid OpenAPI 3.2.0. Restart test passed (endpoints identical after restart). Logs confirm the digest-pinned runtime `aspnet:11.0.0@sha256:ca396ece…` and SDK `11.0.100@sha256:2794448a…`. Test project deleted after verification.
+
+Still untested: first-day cost.
